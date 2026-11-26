@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ma Scolarité · Espace de travail</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f7f3;color:#142b22;font:20px/1.5 system-ui,sans-serif}header{background:#124938;color:white;padding:28px max(5vw,16px)}header p{margin:0}h1{font-size:clamp(2rem,6vw,3rem);line-height:1.12;margin:0 0 8px}main{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;max-width:1050px;margin:auto;padding:24px 16px}nav,section{background:white;border:1px solid #c5dacf;border-radius:18px;padding:20px}nav{align-self:start;display:grid;gap:10px}button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid #236348;border-radius:10px;background:white;color:#124938;padding:10px 14px;text-align:left}button[aria-pressed=true],button[type=submit]{color:white;background:#16563f}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #328762;outline-offset:3px}section h2{font-size:1.65rem;margin:0 0 14px}label{display:block;font-weight:650;margin-top:14px}input,textarea,select{display:block;width:100%;max-width:100%;padding:9px;margin:4px 0 16px;border:1px solid #658777;border-radius:8px}textarea{min-height:9rem}img{display:block;width:110px;height:110px;object-fit:cover;border-radius:50%;margin-bottom:12px}img[hidden]{display:none}small{display:block;font-size:.86em;color:#34574a;margin-bottom:16px}output{display:block;margin-top:12px}@media(max-width:680px){main{grid-template-columns:1fr}nav{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px}section{padding:16px}}
+nav button{overflow-wrap:anywhere;min-width:0}@media(max-width:360px){nav{grid-template-columns:1fr}}main>div,nav,section{min-width:0}section{overflow-wrap:anywhere}
+button,input,select{min-height:44px}input[type=time]{min-width:0}
+.horaires{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+#cours-liste{padding-inline-start:24px}#cours-liste li{margin-bottom:12px}#cours-liste button{margin-inline-start:8px}
+@media(max-width:480px){.horaires{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header><h1>Ma Scolarité</h1><p>Espace de travail</p></header>
+<main>
+<nav aria-label="Menu des espaces">
+<button type="button" data-tab="accueil">Accueil</button>
+<button type="button" data-tab="profil">Mon profil</button>
+<button type="button" data-tab="directeur">Directeur</button>
+<button type="button" data-tab="professeur">Professeur</button>
+<button type="button" data-tab="etudes">Élèves et étudiants</button>
+<button type="button" data-tab="parents">Parents</button>
+<button type="button" data-tab="notifications">Notifications élèves</button>
+<button type="button" data-tab="abonnement">Abonnement</button>
+<button type="button" data-tab="emploi">Emploi du temps</button>
+<button type="button" data-tab="publics">Messages publics</button>
+<button type="button" data-tab="prives">Messages privés</button>
+</nav>
+<div>
+<noscript>Ouvrez ce fichier dans un navigateur avec JavaScript activé pour utiliser les formulaires.</noscript>
+<section id="accueil"><h2>Accueil</h2><p>Choisissez un espace pour modifier votre profil, renseigner votre niveau d’études, préparer une annonce, rédiger une note de cours ou préparer un message.</p><p>Les modifications sont enregistrées dans ce navigateur, sur cet appareil.</p><p>Sur téléphone, téléchargez le fichier puis ouvrez-le dans votre navigateur pour utiliser les boutons.</p></section>
+<section id="profil" hidden><h2>Mon profil</h2><p><button type="button" id="ouvrir-etudes">Renseigner mon niveau d’études</button></p><form>
+<img id="photo" alt="Photo de profil" hidden>
+<label for="image">Choisir une photo de profil</label><input id="image" type="file" accept="image/jpeg,image/png,image/webp"><small>Formats JPG, PNG ou WebP. Maximum 2 Mo.</small>
+<label for="nom">Nom et prénom</label><input id="nom" name="nom" autocomplete="name" required>
+<button type="submit">Enregistrer le profil</button><output aria-live="polite"></output></form></section>
+<section id="directeur" hidden><h2>Espace directeur</h2><form>
+<label for="ecole">Nom de l’école</label><input id="ecole" name="ecole">
+<label for="annonce">Brouillon d’annonce</label><textarea id="annonce" name="annonce"></textarea>
+<button type="submit">Enregistrer le brouillon</button><output aria-live="polite"></output></form></section>
+<section id="professeur" hidden><h2>Espace professeur</h2><form>
+<label for="matiere">Matière</label><input id="matiere" name="matiere">
+<label for="classe">Classe</label><input id="classe" name="classe">
+<label for="cours">Note de cours</label><textarea id="cours" name="cours"></textarea>
+<button type="submit">Enregistrer la note</button><output aria-live="polite"></output></form></section>
+<section id="etudes" hidden><h2>Élèves et étudiants</h2>
+<form>
+<label for="niveau-etudes">Je suis</label>
+<select id="niveau-etudes" name="niveau" required>
+<option value="">Choisir mon niveau</option>
+<option value="neuvieme">Élève en 9e année</option>
+<option value="lycee">Lycéen ou lycéenne</option>
+<option value="superieur">Étudiant ou étudiante</option>
+<option value="autre">Autre niveau</option>
+</select>
+<label for="detail-etudes">Classe, année ou filière (facultatif)</label>
+<input id="detail-etudes" name="detail" maxlength="120" placeholder="Ex. Terminale, Licence 1">
+<button type="submit">Enregistrer mon niveau</button><output aria-live="polite"></output>
+</form></section>
+<section id="parents" hidden><h2>Espace Parents</h2>
+<p>Dans cet aperçu local, reliez le profil élève de cet appareil pour consulter ses notifications d’horaires.</p>
+<button type="button" id="lien-parent" aria-pressed="false">Suivre le profil élève local</button>
+<p id="etat-parent" role="status"></p>
+<ul id="notifications-parent" aria-label="Notifications de l’élève suivi"></ul>
+</section>
+<section id="notifications" hidden><h2>Notifications élèves</h2>
+<p>Retrouvez ici les horaires et les cours enregistrés dans l’emploi du temps de cet appareil.</p>
+<ul id="notifications-eleve" aria-label="Notifications de l’élève"></ul>
+</section>
+<section id="abonnement" hidden><h2>Abonnement</h2>
+<p>L’offre Ma Scolarité prévoit 7 jours d’essai gratuit à l’ouverture d’un nouveau compte, puis un abonnement de 30 jours. Elle s’adresse aux élèves, étudiants, parents, professeurs et directeurs.</p>
+<small>Aperçu local de l’abonnement. Aucun paiement ni accès en ligne n’est activé depuis ce fichier.</small>
+<button type="button" id="essai">Démarrer un essai de démonstration</button>
+<p id="etat-essai" role="status"></p>
+<label for="zone-tarif">Zone de paiement</label>
+<select id="zone-tarif">
+<option value="mali">Mali · 500 FCFA / 30 jours</option>
+<option value="europe">Europe · 1 € / 30 jours</option>
+<option value="amerique">Amérique · 1 $ US / 30 jours</option>
+</select>
+<label for="moyen-paiement">Moyen de paiement prévu</label>
+<select id="moyen-paiement"></select>
+<p id="total-abonnement" role="status"></p>
+</section>
+<section id="emploi" hidden><h2>Emploi du temps</h2>
+<label for="jour">Jour de la semaine</label>
+<select id="jour"><option>Lundi</option><option>Mardi</option><option>Mercredi</option><option>Jeudi</option><option>Vendredi</option><option>Samedi</option><option>Dimanche</option></select>
+<form id="heures">
+<h3>Heures de rentrée et de sortie</h3>
+<div class="horaires">
+<div><label for="entree">Heure de rentrée</label><input id="entree" type="time" required></div>
+<div><label for="sortie">Heure de sortie</label><input id="sortie" type="time" required></div>
+</div>
+<button type="submit">Enregistrer les heures</button>
+</form>
+<form id="ajouter-cours">
+<h3>Cours de la journée</h3>
+<label for="nom-cours">Matière</label><input id="nom-cours" required maxlength="100">
+<div class="horaires">
+<div><label for="debut-cours">Début du cours</label><input id="debut-cours" type="time" required></div>
+<div><label for="fin-cours">Fin du cours</label><input id="fin-cours" type="time" required></div>
+</div>
+<button type="submit">Ajouter le cours</button>
+</form>
+<output id="etat-emploi" aria-live="polite"></output>
+<ul id="cours-liste" aria-label="Cours enregistrés"></ul>
+</section>
+<section id="publics" hidden><h2>Messages publics</h2>
+<small>Préparez un brouillon destiné à toute l’école. Il est enregistré sur cet appareil.</small>
+<form>
+<label for="public-objet">Titre de l’annonce</label><input id="public-objet" name="objet" required maxlength="120">
+<label for="public-texte">Annonce publique</label><textarea id="public-texte" name="texte" required maxlength="4000"></textarea>
+<button type="submit">Enregistrer le brouillon</button><output aria-live="polite"></output>
+</form></section>
+<section id="prives" hidden><h2>Messages privés</h2>
+<small>Préparez un brouillon pour une personne. Pour cet essai local, utilisez un nom fictif.</small>
+<form>
+<label for="prive-destinataire">Destinataire prévu</label><input id="prive-destinataire" name="destinataire" required maxlength="120">
+<label for="prive-texte">Message privé</label><textarea id="prive-texte" name="texte" required maxlength="4000"></textarea>
+<button type="submit">Enregistrer le brouillon</button><output aria-live="polite"></output>
+</form></section>
+</div></main>
+<script>
+const tabs = document.querySelectorAll('[data-tab]');
+function openSection(id) {
+  for (const tab of tabs) {
+    const active = tab.dataset.tab === id;
+    tab.setAttribute('aria-pressed', String(active));
+    document.getElementById(tab.dataset.tab).hidden = !active;
+  }
+  if (id === 'parents' || id === 'notifications') afficherNotifications();
+  if (id === 'abonnement') afficherEssai();
+}
+for (const tab of tabs) tab.addEventListener('click', () => openSection(tab.dataset.tab));
+document.getElementById('ouvrir-etudes').addEventListener('click', () => {
+  openSection('etudes');
+  document.getElementById('niveau-etudes').focus();
+});
+openSection('accueil');
+const photo = document.getElementById('photo');
+const fileInput = document.getElementById('image');
+let photoData = '';
+function showPhoto(source) {
+  if (source) photo.src = source;
+  else photo.removeAttribute('src');
+  photo.hidden = !source;
+}
+async function readPhoto(file) {
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 2 * 1024 * 1024) {
+    throw new Error('Choisissez une photo JPG, PNG ou WebP de 2 Mo maximum.');
+  }
+  const source = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error('La photo est illisible.'));
+    reader.readAsDataURL(file);
+  });
+  const candidate = new Image();
+  candidate.src = source;
+  try { await candidate.decode(); }
+  catch { throw new Error('La photo est illisible. Choisissez un autre fichier.'); }
+  return source;
+}
+for (const form of document.querySelectorAll('section:not(#emploi) form')) {
+  const id = form.closest('section').id;
+  const key = 'ma-scolarite-espace-v1-' + id;
+  const status = form.querySelector('output');
+  const button = form.querySelector('button');
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) || '{}');
+    for (const field of form.querySelectorAll('[name]')) field.value = saved[field.name] || '';
+    if (id === 'profil') {
+      photoData = saved.photo || '';
+      showPhoto(photoData);
+    }
+  } catch {
+    status.textContent = 'Impossible de relire les données dans ce navigateur.';
+  }
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    button.disabled = true;
+    status.textContent = '';
+    try {
+      const data = Object.fromEntries(new FormData(form));
+      if (id === 'profil') data.photo = fileInput.files[0] ? await readPhoto(fileInput.files[0]) : photoData;
+      localStorage.setItem(key, JSON.stringify(data));
+      if (id === 'profil') {
+        photoData = data.photo;
+        showPhoto(photoData);
+        fileInput.value = '';
+      }
+      status.textContent = 'Enregistré sur cet appareil.';
+    } catch (error) {
+      status.textContent = error instanceof DOMException
+        ? 'Enregistrement impossible. Vérifiez que le navigateur autorise le stockage local et que l’espace est suffisant.'
+        : error.message;
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+const jour = document.getElementById('jour');
+const heures = document.getElementById('heures');
+const coursForm = document.getElementById('ajouter-cours');
+const entree = document.getElementById('entree');
+const sortie = document.getElementById('sortie');
+const nomCours = document.getElementById('nom-cours');
+const debut = document.getElementById('debut-cours');
+const fin = document.getElementById('fin-cours');
+const liste = document.getElementById('cours-liste');
+const etat = document.getElementById('etat-emploi');
+
+function cleJour() {
+  return 'ma-scolarite-emploi-' + jour.value;
+}
+function lireJour() {
+  return JSON.parse(localStorage.getItem(cleJour()) || '{"entree":"","sortie":"","cours":[]}');
+}
+function enregistrerJour(modifier) {
+  try {
+    const planning = lireJour();
+    modifier(planning);
+    localStorage.setItem(cleJour(), JSON.stringify(planning));
+    afficherJour();
+    etat.textContent = 'Enregistré sur cet appareil.';
+    return true;
+  } catch (error) {
+    etat.textContent = error instanceof DOMException || error instanceof SyntaxError
+      ? 'Le navigateur ne permet pas de lire ou d’enregistrer cet emploi du temps.'
+      : error.message;
+    return false;
+  }
+}
+function afficherJour() {
+  const planning = lireJour();
+  entree.value = planning.entree;
+  sortie.value = planning.sortie;
+  liste.replaceChildren();
+  for (const [index, cours] of planning.cours.entries()) {
+    const ligne = document.createElement('li');
+    ligne.textContent = cours.debut + ' – ' + cours.fin + ' · ' + cours.matiere;
+    const retirer = document.createElement('button');
+    retirer.type = 'button';
+    retirer.textContent = 'Retirer';
+    retirer.setAttribute('aria-label', 'Retirer ' + cours.matiere + ' à ' + cours.debut);
+    retirer.addEventListener('click', () => enregistrerJour(planning => planning.cours.splice(index, 1)));
+    ligne.append(retirer);
+    liste.append(ligne);
+  }
+}
+function chargerJour() {
+  heures.reset();
+  coursForm.reset();
+  liste.replaceChildren();
+  etat.textContent = '';
+  try { afficherJour(); }
+  catch { etat.textContent = 'Impossible de relire les horaires de ce jour.'; }
+}
+jour.addEventListener('change', chargerJour);
+chargerJour();
+heures.addEventListener('submit', event => {
+  event.preventDefault();
+  enregistrerJour(planning => {
+    if (entree.value >= sortie.value) throw new Error('La sortie doit être après la rentrée.');
+    if (planning.cours.some(c => c.debut < entree.value || c.fin > sortie.value)) {
+      throw new Error('Les heures doivent inclure tous les cours déjà enregistrés.');
+    }
+    planning.entree = entree.value;
+    planning.sortie = sortie.value;
+  });
+});
+coursForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const saved = enregistrerJour(planning => {
+    const matiere = nomCours.value.trim();
+    if (!matiere) throw new Error('Indiquez la matière.');
+    if (debut.value >= fin.value) throw new Error('La fin du cours doit être après le début.');
+    if (!planning.entree || !planning.sortie) throw new Error('Enregistrez d’abord les heures de rentrée et de sortie.');
+    if (debut.value < planning.entree || fin.value > planning.sortie) throw new Error('Le cours doit être compris entre la rentrée et la sortie.');
+    if (planning.cours.some(c => debut.value < c.fin && fin.value > c.debut)) throw new Error('Ce cours chevauche un créneau déjà enregistré.');
+    planning.cours.push({ matiere, debut: debut.value, fin: fin.value });
+    planning.cours.sort((a, b) => a.debut.localeCompare(b.debut));
+  });
+  if (saved) coursForm.reset();
+});
+const liaisonParent = document.getElementById('lien-parent');
+const etatParent = document.getElementById('etat-parent');
+const notificationsParent = document.getElementById('notifications-parent');
+const notificationsEleve = document.getElementById('notifications-eleve');
+const cleParent = 'ma-scolarite-parent-local';
+function afficherNotifications() {
+  notificationsEleve.replaceChildren();
+  notificationsParent.replaceChildren();
+  try {
+    const suivi = localStorage.getItem(cleParent) === 'oui';
+    liaisonParent.setAttribute('aria-pressed', String(suivi));
+    liaisonParent.textContent = suivi ? 'Arrêter le suivi local' : 'Suivre le profil élève local';
+    etatParent.textContent = suivi ? 'Suivi local activé.' : 'Aucun profil suivi.';
+    const messages = [];
+    for (const option of jour.options) {
+      const planning = JSON.parse(localStorage.getItem('ma-scolarite-emploi-' + option.value) || 'null');
+      if (!planning?.entree || !planning.sortie) continue;
+      messages.push(option.value + ' · Rentrée à ' + planning.entree + ', sortie à ' + planning.sortie);
+      for (const cours of planning.cours) {
+        messages.push(option.value + ' · ' + cours.matiere + ' de ' + cours.debut + ' à ' + cours.fin);
+      }
+    }
+    for (const message of messages.length ? messages : ['Aucune notification d’horaire pour le moment.']) {
+      const ligne = document.createElement('li');
+      ligne.textContent = message;
+      notificationsEleve.append(ligne);
+      if (suivi) notificationsParent.append(ligne.cloneNode(true));
+    }
+  } catch {
+    etatParent.textContent = 'Les notifications locales sont indisponibles.';
+    const ligne = document.createElement('li');
+    ligne.textContent = etatParent.textContent;
+    notificationsEleve.append(ligne);
+  }
+}
+liaisonParent.addEventListener('click', () => {
+  try {
+    const suivi = localStorage.getItem(cleParent) === 'oui';
+    localStorage.setItem(cleParent, suivi ? 'non' : 'oui');
+    afficherNotifications();
+  } catch { etatParent.textContent = 'Impossible d’enregistrer le suivi sur cet appareil.'; }
+});
+
+const essai = document.getElementById('essai');
+const etatEssai = document.getElementById('etat-essai');
+const cleEssai = 'ma-scolarite-essai-demo';
+const dureeJour = 24 * 60 * 60 * 1000;
+function afficherEssai() {
+  try {
+    const debutEssai = Number(localStorage.getItem(cleEssai));
+    essai.hidden = debutEssai > 0;
+    if (!debutEssai) {
+      etatEssai.textContent = 'Essai de démonstration disponible.';
+      return;
+    }
+    const finEssai = debutEssai + 7 * dureeJour;
+    const jours = Math.max(0, Math.min(7, Math.ceil((finEssai - Date.now()) / dureeJour)));
+    etatEssai.textContent = jours
+      ? 'Essai en cours · ' + jours + ' j restant(s) · Fin le ' + new Date(finEssai).toLocaleString('fr-FR')
+      : 'Essai terminé. Sur la plateforme en ligne, les fonctions payantes nécessiteront un abonnement confirmé.';
+  } catch { etatEssai.textContent = 'Le suivi de l’essai est indisponible sur cet appareil.'; }
+}
+essai.addEventListener('click', () => {
+  try {
+    if (!localStorage.getItem(cleEssai)) localStorage.setItem(cleEssai, String(Date.now()));
+    afficherEssai();
+  } catch { etatEssai.textContent = 'Impossible de démarrer l’essai sur cet appareil.'; }
+});
+const zone = document.getElementById('zone-tarif');
+const moyen = document.getElementById('moyen-paiement');
+const total = document.getElementById('total-abonnement');
+const offres = {
+  mali: { prix: '500 FCFA', moyens: ['Orange Money', 'Wave', 'Moov Money', 'Mastercard'] },
+  europe: { prix: '1 €', moyens: ['Mastercard'] },
+  amerique: { prix: '1 $ US', moyens: ['Mastercard'] }
+};
+function afficherOffre() {
+  const offre = offres[zone.value];
+  moyen.replaceChildren();
+  for (const nom of offre.moyens) {
+    const option = document.createElement('option');
+    option.textContent = nom;
+    moyen.append(option);
+  }
+  total.textContent = offre.prix + ' pour 30 jours.';
+}
+zone.addEventListener('change', afficherOffre);
+afficherOffre();
+</script>
+</html>
